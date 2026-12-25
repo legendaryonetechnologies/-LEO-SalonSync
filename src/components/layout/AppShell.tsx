@@ -84,6 +84,13 @@ export function AppShell({ children }: { children: ReactNode }) {
   const navigate = useNavigate();
   const searchRef = useRef<HTMLDivElement>(null);
   const notifRef = useRef<HTMLDivElement>(null);
+  const mainRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (mainRef.current) {
+      mainRef.current.scrollTop = 0;
+    }
+  }, [location.pathname]);
 
   const currentRole = useSalonStore((s) => s.currentRole);
   const setRole = useSalonStore((s) => s.setRole);
@@ -267,10 +274,10 @@ export function AppShell({ children }: { children: ReactNode }) {
   );
 
   return (
-    <div className="min-h-screen flex bg-ivory-100 dark:bg-charcoal-950 text-charcoal-900 dark:text-ivory-100">
+    <div className="h-screen overflow-hidden flex bg-ivory-100 dark:bg-charcoal-950 text-charcoal-900 dark:text-ivory-100 print:h-auto print:overflow-visible">
       {/* Desktop Sidebar */}
       <aside
-        className={`hidden lg:flex flex-col shrink-0 bg-ivory-50 dark:bg-charcoal-900 border-r border-ivory-300 dark:border-charcoal-800 transition-all duration-200 no-print ${
+        className={`hidden lg:flex flex-col shrink-0 h-full overflow-hidden bg-ivory-50 dark:bg-charcoal-900 border-r border-ivory-300 dark:border-charcoal-800 transition-all duration-200 no-print ${
           collapsed ? 'w-[68px]' : 'w-64'
         }`}
       >
@@ -288,9 +295,9 @@ export function AppShell({ children }: { children: ReactNode }) {
       )}
 
       {/* Main Column */}
-      <div className="flex-1 flex flex-col min-w-0">
+      <div className="flex-1 flex flex-col min-w-0 h-full overflow-hidden print:h-auto print:overflow-visible">
         {/* Top Header */}
-        <header className="sticky top-0 z-30 h-16 bg-ivory-50/95 dark:bg-charcoal-900/95 backdrop-blur border-b border-ivory-300 dark:border-charcoal-800 flex items-center justify-between gap-3 px-4 lg:px-6 no-print">
+        <header className="shrink-0 z-30 h-16 bg-ivory-50/95 dark:bg-charcoal-900/95 backdrop-blur border-b border-ivory-300 dark:border-charcoal-800 flex items-center justify-between gap-3 px-4 lg:px-6 no-print">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
@@ -468,7 +475,10 @@ export function AppShell({ children }: { children: ReactNode }) {
         </header>
 
         {/* Main Workspace */}
-        <main className="flex-1 p-4 lg:p-6 overflow-x-hidden">
+        <main
+          ref={mainRef}
+          className="flex-1 overflow-y-auto overflow-x-hidden p-4 lg:p-6 print:overflow-visible"
+        >
           <div className="max-w-[1440px] mx-auto">{children}</div>
         </main>
       </div>
